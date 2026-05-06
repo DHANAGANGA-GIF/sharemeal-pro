@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShareMeal Pro | Logistics Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Outfit:wght@400;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Toast Container for Elite Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <nav class="navbar">
+        <a href="dgk hackton 2.html" class="logo">
+            <img src="images/logo.png" alt="Logo" style="width: 34px; height: 34px;">
+            <span style="font-family: 'Outfit';">ShareMeal <span style="font-weight: 800; color: var(--text-main);">Pro</span></span>
+        </a>
+        <div class="nav-actions">
+            <!-- Global Rank Badge -->
+            <div style="background: linear-gradient(135deg, #059669, #10b981); color: white; padding: 6px 14px; border-radius: 12px; font-size: 0.75rem; font-weight: 800; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);">
+                <i class="fas fa-crown" style="color: #fbbf24;"></i> RANK #142 (GLOBAL)
+            </div>
+            <!-- Notification Hub -->
+            <div style="background: rgba(5,150,105,0.08); padding: 8px 16px; border-radius: 50px; font-weight: 800; font-size: 0.85rem; color: var(--primary);">
+                <i class="fas fa-certificate"></i> Verified Partner
+            </div>
+            <button class="btn" style="width: auto; padding: 10px 24px; font-size: 0.9rem;" onclick="location.href='index.html'">Sign Out</button>
+        </div>
+    </nav>
+
+    <!-- Impact Intelligence HUD -->
+    <div class="impact-hud">
+        <div class="hud-stat">
+            <i class="fas fa-utensils"></i> Total Saved: <span class="hud-value"><span id="mealsSavedHUD">1,248</span> MEALS</span>
+        </div>
+        <div class="hud-stat">
+            <i class="fas fa-leaf"></i> Carbon Offset: <span class="hud-value"><span id="carbonHUD">342</span> KG</span>
+        </div>
+        <div class="hud-stat">
+            <i class="fas fa-bolt"></i> Efficiency: <span class="hud-value">98.4%</span>
+        </div>
+    </div>
+
+    <main class="container" style="display: grid; grid-template-columns: 1fr 300px; gap: 32px;">
+        <section>
+            <div class="section-header-row" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 40px;">
+                <h2 style="font-weight: 800; font-size: 1.8rem; color: var(--text-main); letter-spacing: -0.5px;">Active Marketplace</h2>
+            </div>
+
+            <div class="cards-grid" id="foodList">
+                <!-- Data Card 1 -->
+                <div class="food-card">
+                    <div class="card-img-wrapper">
+                        <img src="images/food1.jpg" alt="South Indian Meal" class="card-img" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1610192244261-3f33de715812?w=600&q=80';">
+                        <div class="freshness-radar">
+                            <div class="freshness-bar" id="bar1" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="efficiency-badge"><i class="fas fa-route"></i> HIGH EFFICIENCY (+15%)</div>
+                        <h3 class="food-name">South Indian Meal</h3>
+                        <p class="restaurant-name">Srivilliputhur NGO Hub • 1.2km away</p>
+                        <div class="card-meta">
+                            <span class="location"><i class="fas fa-map-marker-alt"></i> Jeevakkal Homes</span>
+                            <span class="timer"><i class="far fa-clock"></i> 14:20</span>
+                        </div>
+                        <button class="btn" onclick="acceptRequest()">Accept Mission</button>
+                    </div>
+                </div>
+
+                <!-- Data Card 2 -->
+                <div class="food-card">
+                    <div class="card-img-wrapper">
+                        <img src="images/food2.jpg" alt="Rice Meal" class="card-img" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1589301760014-d929f39ce9b0?w=600&q=80';">
+                        <div class="freshness-radar">
+                            <div class="freshness-bar" id="bar2" style="width: 45%; background-color: var(--error);"></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="efficiency-badge" style="background: rgba(239,68,68,0.1); color: var(--error);"><i class="fas fa-fire"></i> HIGH PRIORITY</div>
+                        <h3 class="food-name">Rice Bulk Order</h3>
+                        <p class="restaurant-name">Hope Foundation • 2.5km away</p>
+                        <div class="card-meta">
+                            <span class="location"><i class="fas fa-map-marker-alt"></i> Sivakasi Children's</span>
+                            <span class="timer" style="color: var(--error);"><i class="far fa-clock"></i> 19:45</span>
+                        </div>
+                        <button class="btn" onclick="acceptRequest()">Accept Mission</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Operations Sidebar -->
+        <aside>
+            <div style="background: white; border-radius: var(--radius); padding: 24px; border: 1px solid #e2e8f0; position: sticky; top: 120px;">
+                <h4 style="font-weight: 800; color: var(--text-main); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-history" style="color: var(--primary);"></i> Operations Feed
+                </h4>
+                <div id="opsFeed" style="display: flex; flex-direction: column; gap: 16px;">
+                    <!-- Static History -->
+                    <div style="font-size: 0.8rem; border-left: 2px solid #e2e8f0; padding-left: 15px; position: relative;">
+                        <span style="position: absolute; left: -5px; top: 0; width: 8px; height: 8px; background: var(--primary); border-radius: 50%;"></span>
+                        <div style="font-weight: 700; color: var(--text-main);">NGO Authority Hub</div>
+                        <div style="color: var(--text-light);">Restock complete: 150 Portions</div>
+                        <div style="font-size: 0.7rem; margin-top: 2px; color: var(--primary);">10:45 AM</div>
+                    </div>
+                </div>
+
+                <h4 style="font-weight: 800; color: var(--text-main); margin: 32px 0 16px 0; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-trophy" style="color: #fbbf24;"></i> Top Rescuers
+                </h4>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div style="display: flex; align-items: center; gap: 10px; font-size: 0.8rem;">
+                        <div style="width: 24px; height: 24px; background: #f1f5f9; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800;">1</div>
+                        <div style="flex: 1; font-weight: 700;">Arun Kumar</div>
+                        <div style="color: var(--primary); font-weight: 800;">4.2k pts</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; font-size: 0.8rem;">
+                        <div style="width: 24px; height: 24px; background: #f1f5f9; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800;">2</div>
+                        <div style="flex: 1; font-weight: 700;">Sarah Joy</div>
+                        <div style="color: var(--primary); font-weight: 800;">3.8k pts</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; text-align: center;">
+                    <div style="font-size: 0.75rem; font-weight: 800; color: var(--primary);">LIVE LINK ACTIVE</div>
+                    <div style="height: 4px; background: rgba(5,150,105,0.1); border-radius: 2px; margin-top: 8px; overflow: hidden;">
+                        <div style="width: 100%; height: 100%; background: var(--primary); animation: loading-pulse 2s infinite;"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initial Elite Toast
+            setTimeout(() => {
+                notify("Restaurant Alert", "Srivilliputhur Kitchens: 50x Meals ready for pickup!");
+            }, 2000);
+        });
+    </script>
+</body>
+
+</html>
